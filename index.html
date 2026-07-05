@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>City Rush 3D</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <section class="game-stage" aria-label="City Rush 3D">
+        <div id="gameCanvas" class="render-target"></div>
+
+        <div class="hud hud-top">
+          <div>
+            <span class="label">Score</span>
+            <strong id="score">0</strong>
+          </div>
+          <div>
+            <span class="label">Cash</span>
+            <strong id="cash">$0</strong>
+          </div>
+          <div>
+            <span class="label">Best</span>
+            <strong id="best">0</strong>
+          </div>
+        </div>
+
+        <div class="hud hud-bottom">
+          <div class="speedometer">
+            <span id="speed">0</span>
+            <small>km/h</small>
+          </div>
+          <div class="gear-stack">
+            <span id="gear">N</span>
+            <small id="status">Ready</small>
+          </div>
+          <div class="health-bar" aria-label="car condition">
+            <span id="healthFill"></span>
+          </div>
+        </div>
+
+        <div class="start-panel" id="startPanel">
+          <p class="kicker">City Rush 3D</p>
+          <h1>Rip through downtown, dodge traffic, stack cash.</h1>
+          <div class="mode-row">
+            <button class="mode-button active" data-mode="traffic">Traffic Run</button>
+            <button class="mode-button" data-mode="time">Time Trial</button>
+          </div>
+          <div class="action-row">
+            <button class="primary-button" id="startButton">Start Drive</button>
+            <button class="mode-button garage-btn" id="startGarageButton">Garage</button>
+          </div>
+          <p class="controls-note">Glass towers, parked rides, street trees, and tight gaps.</p>
+        </div>
+
+        <div class="message-panel hidden" id="messagePanel">
+          <h2 id="messageTitle">Drive Over</h2>
+          <p id="messageText"></p>
+          <div class="action-row">
+            <button class="primary-button" id="restartButton">Race Again</button>
+            <button class="mode-button garage-btn" id="messageGarageButton">Garage</button>
+          </div>
+        </div>
+
+        <div class="garage-panel hidden" id="garagePanel">
+          <p class="kicker">Chop Shop</p>
+          <h1>Garage</h1>
+          <div class="garage-cash-display">
+            <span class="label">Total Cash</span>
+            <strong id="totalCashDisplay">$0</strong>
+          </div>
+          
+          <div class="upgrade-row">
+            <div class="upgrade-info">
+              <div class="upgrade-title">Top Speed <span id="speedLevelLabel">Lvl 0</span></div>
+              <div class="upgrade-desc" id="speedDescLabel">250 km/h &rarr; 265 km/h</div>
+            </div>
+            <button class="primary-button upgrade-btn" id="upgradeSpeedBtn">$50</button>
+          </div>
+          
+          <div class="upgrade-row">
+            <div class="upgrade-info">
+              <div class="upgrade-title">Chassis Armor <span id="healthLevelLabel">Lvl 0</span></div>
+              <div class="upgrade-desc" id="healthDescLabel">100 HP &rarr; 120 HP</div>
+            </div>
+            <button class="primary-button upgrade-btn" id="upgradeHealthBtn">$50</button>
+          </div>
+
+          <button class="mode-button back-btn" id="garageBackButton">Back to Menu</button>
+        </div>
+      </section>
+
+      <section class="touch-controls" aria-label="Driving controls">
+        <button class="control-button" data-input="left" aria-label="steer left">A</button>
+        <button class="control-button" data-input="brake" aria-label="brake">Brake</button>
+        <button class="control-button" data-input="gas" aria-label="accelerate">Gas</button>
+        <button class="control-button" data-input="right" aria-label="steer right">D</button>
+      </section>
+    </main>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js"
+        }
+      }
+    </script>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>
