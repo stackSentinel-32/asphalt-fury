@@ -27,4 +27,5 @@ Since this game relies on ES modules, it requires a local web server to run:
 - **Accelerate:** `Up Arrow` or `W`
 - **Brake:** `Down Arrow` or `S`
 
-*Touch controls are also fully supported for mobile devices!*
+*Touch controls are also fully supported for mobile devices!*\
+
